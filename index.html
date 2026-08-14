@@ -1,0 +1,2861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AR Study Hub | Center for Academic Excellence</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- PREMIUM CSS THEME VARIABLES --- */
+        :root {
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-card-alt: #f1f5f9;
+            --primary-navy: #0b192c;
+            --royal-blue: #1e3e62;
+            --accent-blue: #008bbf;
+            --accent-glow: rgba(0, 139, 191, 0.15);
+            --border-color: #e2e8f0;
+            --border-hover: #cbd5e1;
+            --text-heading: #0f172a;
+            --text-body: #475569;
+            --white: #ffffff;
+            --gold-accent: #d4af37;
+            --gold-glow: rgba(212, 175, 55, 0.2);
+            --badge-bg: #f8fafc;
+            --input-bg: #ffffff;
+            --shadow-sm: 0 4px 6px -1px rgba(11, 25, 44, 0.05);
+            --shadow-md: 0 10px 25px -5px rgba(11, 25, 44, 0.08);
+            --shadow-lg: 0 20px 40px -15px rgba(11, 25, 44, 0.12);
+            --header-bg: rgba(255, 255, 255, 0.92);
+            --topbar-bg: #0b192c;
+            --topbar-text: #f8fafc;
+            --nav-link-color: #0f172a;
+            --subpage-banner-bg: linear-gradient(135deg, #0b192c 0%, #1e3e62 100%);
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* --- DARK MODE THEME OVERRIDES --- */
+        body.dark-mode {
+            --bg-main: #060b11;
+            --bg-card: #0d1520;
+            --bg-card-alt: #131e2d;
+            --primary-navy: #131e2d;
+            --royal-blue: #2563eb;
+            --accent-blue: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.15);
+            --border-color: #1e2d42;
+            --border-hover: #2e4360;
+            --text-heading: #f8fafc;
+            --text-body: #94a3b8;
+            --white: #ffffff;
+            --gold-accent: #fbbf24;
+            --gold-glow: rgba(251, 191, 36, 0.2);
+            --badge-bg: #131e2d;
+            --input-bg: #131e2d;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+            --header-bg: rgba(13, 21, 32, 0.92);
+            --topbar-bg: #03070d;
+            --topbar-text: #cbd5e1;
+            --nav-link-color: #f8fafc;
+            --subpage-banner-bg: linear-gradient(135deg, #060d17 0%, #111f33 100%);
+            --glass-bg: rgba(13, 21, 32, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-hover);
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--royal-blue);
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-body);
+            line-height: 1.7;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Cinzel', serif;
+            color: var(--text-heading);
+            letter-spacing: 0.5px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- TOP INFORMATIONAL BAR --- */
+        .top-bar {
+            background-color: var(--topbar-bg);
+            color: var(--topbar-text);
+            font-size: 0.82rem;
+            padding: 0.6rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            transition: var(--transition-smooth);
+            font-weight: 500;
+        }
+
+        .top-bar i {
+            color: var(--gold-accent);
+            margin-right: 6px;
+        }
+
+        .top-bar a {
+            color: var(--topbar-text);
+            transition: var(--transition-smooth);
+        }
+
+        .top-bar a:hover {
+            color: var(--gold-accent);
+        }
+
+        /* --- NAVIGATION HEADER --- */
+        header {
+            background-color: var(--header-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-smooth);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0.75rem 1.8rem;
+            position: relative;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* --- LOGO IMAGE STYLING --- */
+        .brand-logo-img {
+            width: 44px;
+            height: 44px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1.5px solid var(--gold-accent);
+            padding: 2px;
+            background: var(--bg-card);
+            box-shadow: 0 4px 12px var(--gold-glow);
+            transition: var(--transition-smooth);
+        }
+
+        .brand-logo:hover .brand-logo-img {
+            transform: scale(1.05);
+            border-color: var(--accent-blue);
+        }
+
+        .brand-text h1 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-heading);
+            line-height: 1.1;
+            letter-spacing: 0.8px;
+        }
+
+        .brand-text span {
+            font-size: 0.65rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            color: var(--accent-blue);
+            font-weight: 700;
+        }
+
+        .nav-right-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-shrink: 0;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.1rem;
+            align-items: center;
+        }
+
+        /* --- AESTHETIC & PROFESSIONAL MENU UNDERLINE --- */
+        .nav-menu a {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--nav-link-color);
+            transition: var(--transition-smooth);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+            position: relative;
+            padding: 0.45rem 0.15rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 100%;
+            height: 2.5px;
+            background: linear-gradient(90deg, var(--gold-accent), var(--accent-blue));
+            transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+            border-radius: 4px;
+            box-shadow: 0 2px 8px var(--gold-glow);
+        }
+
+        .nav-menu a:hover::after, 
+        .nav-menu a.active::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        .nav-menu a:hover, 
+        .nav-menu a.active {
+            color: var(--royal-blue);
+        }
+
+        body.dark-mode .nav-menu a:hover, 
+        body.dark-mode .nav-menu a.active {
+            color: var(--accent-blue);
+        }
+
+        /* Dark Mode Toggle Button */
+        .theme-toggle-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-heading);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .theme-toggle-btn:hover {
+            background-color: var(--royal-blue);
+            color: #ffffff;
+            border-color: var(--royal-blue);
+            transform: rotate(15deg) scale(1.05);
+        }
+
+        /* Hamburger Menu Icon */
+        .hamburger-menu {
+            display: none;
+            font-size: 1.2rem;
+            color: var(--text-heading);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            transition: var(--transition-smooth);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-formal {
+            background: linear-gradient(135deg, var(--primary-navy) 0%, var(--royal-blue) 100%);
+            color: #ffffff !important;
+            padding: 0.55rem 1.1rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.78rem !important;
+            border: 1px solid var(--gold-accent);
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            letter-spacing: 0.6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: var(--shadow-sm);
+            white-space: nowrap;
+        }
+
+        .btn-formal::after {
+            display: none !important;
+        }
+
+        .btn-formal:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px var(--gold-glow);
+            border-color: #ffffff;
+        }
+
+        .mobile-only-cta {
+            display: none;
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            background: linear-gradient(135deg, rgba(11, 25, 44, 0.95), rgba(30, 62, 98, 0.90)), url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            color: var(--white);
+            padding: 7rem 1.5rem 8.5rem 1.5rem;
+            text-align: center;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-container {
+            max-width: 920px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            padding: 0.4rem 1.1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gold-accent);
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(8px);
+        }
+
+        .hero h2 {
+            color: var(--white);
+            font-size: clamp(2rem, 4.5vw, 3.2rem);
+            margin-bottom: 1.4rem;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            font-weight: 300;
+            margin-bottom: 2.8rem;
+            opacity: 0.92;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        .hero-ctas {
+            display: flex;
+            justify-content: center;
+            gap: 1.4rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-light {
+            background-color: var(--white);
+            color: var(--primary-navy);
+            padding: 0.75rem 1.8rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(255,255,255,0.15);
+        }
+
+        .btn-light:hover {
+            background-color: var(--gold-accent);
+            color: var(--primary-navy);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px var(--gold-glow);
+        }
+
+        /* --- STATS COUNTER BAR --- */
+        .stats-bar {
+            background: var(--bg-card);
+            box-shadow: var(--shadow-lg);
+            max-width: 1120px;
+            margin: -3.8rem auto 4rem auto;
+            border-radius: 16px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 2rem 1.5rem;
+            position: relative;
+            z-index: 10;
+            border: 1px solid var(--border-color);
+            transition: var(--transition-smooth);
+            width: calc(100% - 2rem);
+        }
+
+        .stat-item {
+            text-align: center;
+            border-right: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-number {
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            font-weight: 800;
+            color: var(--royal-blue);
+            font-family: 'Cinzel', serif;
+            letter-spacing: 0.5px;
+        }
+
+        body.dark-mode .stat-number {
+            color: var(--accent-blue);
+        }
+
+        .stat-label {
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--text-body);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        /* --- SECTIONS GENERAL --- */
+        section {
+            padding: 4rem 1.5rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header h3 {
+            font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+            color: var(--text-heading);
+            margin-top: 0.4rem;
+        }
+
+        .section-header p {
+            color: var(--royal-blue);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.82rem;
+            letter-spacing: 2px;
+        }
+
+        body.dark-mode .section-header p {
+            color: var(--accent-blue);
+        }
+
+        /* --- OVERVIEW SECTION --- */
+        .about-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-smooth);
+        }
+
+        .about-card:hover {
+            box-shadow: var(--shadow-lg);
+            border-color: var(--border-hover);
+        }
+
+        .profile-sidebar {
+            background: linear-gradient(180deg, #0b192c 0%, #060c16 100%);
+            color: #ffffff;
+            padding: 3.5rem 2rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-right: 3px solid var(--gold-accent);
+            position: relative;
+        }
+
+        .director-crest {
+            width: 90px;
+            height: 90px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--gold-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--gold-accent);
+            margin-bottom: 1.4rem;
+            box-shadow: 0 0 20px var(--gold-glow);
+        }
+
+        .profile-sidebar h4 {
+            color: #ffffff;
+            font-size: 1.35rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .profile-sidebar .director-title {
+            font-size: 0.78rem;
+            color: var(--gold-accent);
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 1.8rem;
+        }
+
+        .director-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            width: 100%;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            padding-top: 1.5rem;
+            font-size: 0.84rem;
+            opacity: 0.9;
+        }
+
+        .director-meta span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .director-meta i {
+            color: var(--gold-accent);
+        }
+
+        .profile-content {
+            padding: 3.5rem 2.8rem;
+        }
+
+        .overview-badge {
+            display: inline-block;
+            background-color: var(--badge-bg);
+            color: var(--royal-blue);
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 0.4rem 0.9rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 1.2rem;
+        }
+
+        body.dark-mode .overview-badge {
+            color: var(--accent-blue);
+        }
+
+        .profile-content h4 {
+            font-size: 1.6rem;
+            color: var(--text-heading);
+            margin-bottom: 1.2rem;
+            line-height: 1.35;
+        }
+
+        .profile-content p {
+            font-size: 0.98rem;
+            color: var(--text-body);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+        }
+
+        .pillar-box {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .pillar-box i {
+            font-size: 1.2rem;
+            color: var(--royal-blue);
+            background: var(--badge-bg);
+            padding: 0.75rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+
+        body.dark-mode .pillar-box i {
+            color: var(--accent-blue);
+        }
+
+        .pillar-box h5 {
+            font-size: 0.95rem;
+            color: var(--text-heading);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+
+        .pillar-box p {
+            font-size: 0.83rem;
+            color: var(--text-body);
+            line-height: 1.5;
+            margin-bottom: 0;
+            opacity: 0.88;
+        }
+
+        /* --- CURRICULUM SECTION --- */
+        .tracks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 2rem;
+        }
+
+        .track-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--primary-navy);
+            border-radius: 12px;
+            padding: 2.2rem;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-md);
+        }
+
+        .track-card:hover {
+            transform: translateY(-6px);
+            border-top-color: var(--gold-accent);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .track-badge {
+            align-self: flex-start;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--royal-blue);
+            background: var(--badge-bg);
+            padding: 0.3rem 0.75rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 1.4rem;
+        }
+
+        body.dark-mode .track-badge {
+            color: var(--accent-blue);
+        }
+
+        .track-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 1.4rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.2rem;
+        }
+
+        .track-header i {
+            font-size: 1.6rem;
+            color: var(--text-heading);
+            background: var(--badge-bg);
+            padding: 0.85rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .track-header h4 {
+            font-size: 1.25rem;
+            color: var(--text-heading);
+            line-height: 1.2;
+        }
+
+        .track-sub {
+            font-size: 0.82rem;
+            color: var(--royal-blue);
+            font-weight: 600;
+            display: block;
+            margin-top: 3px;
+        }
+
+        body.dark-mode .track-sub {
+            color: var(--accent-blue);
+        }
+
+        .curriculum-list {
+            list-style: none;
+            margin-bottom: 1.8rem;
+        }
+
+        .curriculum-list li {
+            padding: 0.75rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            border-bottom: 1px dashed var(--border-color);
+            font-size: 0.92rem;
+            color: var(--text-body);
+        }
+
+        .curriculum-list li:last-child {
+            border-bottom: none;
+        }
+
+        .curriculum-list li i {
+            color: var(--royal-blue);
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+
+        body.dark-mode .curriculum-list li i {
+            color: var(--accent-blue);
+        }
+
+        .curriculum-list li span {
+            font-size: 0.8rem;
+            color: var(--text-body);
+            opacity: 0.8;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .track-footer {
+            background-color: var(--bg-card-alt);
+            padding: 0.85rem 1.1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            font-size: 0.82rem;
+            color: var(--text-heading);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .track-footer i {
+            color: var(--gold-accent);
+        }
+
+        /* --- ADMISSIONS & FORM SECTIONS --- */
+        .admissions-wrapper {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .admissions-info {
+            background: linear-gradient(180deg, #0b192c 0%, #060c16 100%);
+            color: #ffffff;
+            padding: 3.2rem 2.8rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .admissions-info h4 {
+            color: #ffffff;
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-detail-item {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-top: 1.8rem;
+        }
+
+        .contact-detail-item i {
+            font-size: 1.3rem;
+            color: var(--gold-accent);
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .admissions-form-container {
+            padding: 3.2rem 2.8rem;
+            background-color: var(--bg-card);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+
+        .form-group-full {
+            grid-column: span 2;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.85rem 1.1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.92rem;
+            margin-top: 0.5rem;
+            background-color: var(--input-bg);
+            color: var(--text-heading);
+            transition: var(--transition-smooth);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--royal-blue);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        /* --- SUBPAGE UNIVERSAL STYLES --- */
+        .subpage-container {
+            display: none;
+            padding: 3rem 1.5rem 5rem 1.5rem;
+            max-width: 1280px;
+            margin: 0 auto;
+            animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .subpage-banner {
+            background: var(--subpage-banner-bg);
+            color: #ffffff;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 4px solid var(--gold-accent);
+            margin-bottom: 3rem;
+        }
+
+        .subpage-banner::before {
+            content: "\f19d";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            right: -20px;
+            bottom: -30px;
+            font-size: 14rem;
+            opacity: 0.04;
+            color: #ffffff;
+        }
+
+        .subpage-banner h2 {
+            color: #ffffff;
+            font-size: clamp(2rem, 4vw, 2.6rem);
+            margin-bottom: 0.9rem;
+        }
+
+        .subpage-banner p {
+            font-size: clamp(0.95rem, 2vw, 1.05rem);
+            opacity: 0.92;
+            max-width: 800px;
+            margin: 0 auto;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .subpage-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2.5rem;
+            padding-top: 1.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            flex-wrap: wrap;
+        }
+
+        .s-stat {
+            text-align: center;
+        }
+
+        .s-stat-val {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold-accent);
+        }
+
+        .s-stat-lbl {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            opacity: 0.85;
+        }
+
+        .back-btn-container {
+            margin-bottom: 2rem;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 0.65rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .back-btn:hover {
+            background-color: var(--royal-blue);
+            color: #ffffff;
+            border-color: var(--royal-blue);
+            transform: translateX(-3px);
+        }
+
+        /* --- RESOURCE SUBPAGE CARDS & LAYOUT --- */
+        .resource-category-title {
+            font-size: 1.35rem;
+            color: var(--text-heading);
+            margin: 3rem 0 1.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.8rem;
+        }
+
+        .resource-category-title i {
+            color: var(--royal-blue);
+            font-size: 1.3rem;
+        }
+
+        body.dark-mode .resource-category-title i {
+            color: var(--accent-blue);
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 2rem;
+        }
+
+        .formal-resource-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--royal-blue);
+            border-radius: 12px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-smooth);
+        }
+
+        .formal-resource-card:hover {
+            transform: translateY(-5px);
+            border-left-color: var(--gold-accent);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .resource-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.2rem;
+        }
+
+        .resource-icon-wrapper {
+            width: 52px;
+            height: 52px;
+            background-color: var(--badge-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-heading);
+            font-size: 1.4rem;
+        }
+
+        .resource-type-tag {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background-color: var(--badge-bg);
+            color: var(--royal-blue);
+            padding: 0.3rem 0.75rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        body.dark-mode .resource-type-tag {
+            color: var(--accent-blue);
+        }
+
+        .formal-resource-card h4 {
+            font-size: 1.2rem;
+            color: var(--text-heading);
+            margin-bottom: 0.7rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+        }
+
+        .formal-resource-card p {
+            font-size: 0.9rem;
+            color: var(--text-body);
+            line-height: 1.65;
+            margin-bottom: 1.8rem;
+        }
+
+        .resource-meta-details {
+            border-top: 1px dashed var(--border-color);
+            padding-top: 1.2rem;
+            margin-bottom: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.82rem;
+            color: var(--text-body);
+            opacity: 0.88;
+        }
+
+        .resource-meta-details span {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .resource-meta-details i {
+            color: var(--royal-blue);
+            font-size: 0.8rem;
+        }
+
+        body.dark-mode .resource-meta-details i {
+            color: var(--accent-blue);
+        }
+
+        /* --- TESTIMONIALS SUBPAGE --- */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2.2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-smooth);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--royal-blue);
+        }
+
+        .card-top-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.4rem;
+        }
+
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--badge-bg);
+            border: 1px solid var(--border-color);
+            color: var(--royal-blue);
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 0.35rem 0.8rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        body.dark-mode .verified-badge {
+            color: var(--accent-blue);
+        }
+
+        .verified-badge i {
+            color: #10b981;
+        }
+
+        .rating-stars {
+            color: var(--gold-accent);
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+        }
+
+        .quote-icon {
+            font-size: 1.6rem;
+            color: var(--royal-blue);
+            opacity: 0.25;
+            margin-bottom: 0.8rem;
+        }
+
+        .testimonial-body {
+            font-size: 0.96rem;
+            color: var(--text-body);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .author-footer {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.4rem;
+        }
+
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary-navy), var(--royal-blue));
+            color: var(--gold-accent);
+            border: 1px solid var(--gold-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            font-family: 'Cinzel', serif;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .author-info h5 {
+            font-size: 1.02rem;
+            color: var(--text-heading);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .author-info .sub-discipline {
+            font-size: 0.84rem;
+            color: var(--royal-blue);
+            font-weight: 600;
+            margin-top: 3px;
+        }
+
+        body.dark-mode .author-info .sub-discipline {
+            color: var(--accent-blue);
+        }
+
+        .author-info .academic-result {
+            font-size: 0.78rem;
+            color: var(--text-body);
+            opacity: 0.8;
+            font-weight: 500;
+        }
+
+        /* --- AI BOT SUBPAGE STYLES --- */
+        .aibot-wrapper {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .aibot-header {
+            background: linear-gradient(135deg, var(--primary-navy) 0%, var(--royal-blue) 100%);
+            color: #ffffff;
+            padding: 1.4rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--gold-accent);
+        }
+
+        .bot-info-badge {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .bot-avatar {
+            width: 46px;
+            height: 46px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--gold-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--gold-accent);
+            box-shadow: 0 0 15px var(--gold-glow);
+        }
+
+        .bot-info-badge h4 {
+            color: #ffffff;
+            font-size: 1.1rem;
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+        }
+
+        .bot-info-badge span {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .clear-chat-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .clear-chat-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: var(--gold-accent);
+        }
+
+        .aibot-chat-window {
+            height: 450px;
+            overflow-y: auto;
+            padding: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem;
+            background-color: var(--bg-main);
+        }
+
+        .chat-msg {
+            display: flex;
+            gap: 14px;
+            max-width: 85%;
+            animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .chat-msg.bot-msg {
+            align-self: flex-start;
+        }
+
+        .chat-msg.user-msg {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .msg-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .bot-msg .msg-icon {
+            background: var(--primary-navy);
+            color: var(--gold-accent);
+            border: 1px solid var(--royal-blue);
+        }
+
+        .user-msg .msg-icon {
+            background: var(--royal-blue);
+            color: #ffffff;
+        }
+
+        .msg-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 1rem 1.4rem;
+            border-radius: 12px;
+            font-size: 0.94rem;
+            color: var(--text-body);
+            line-height: 1.7;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .user-msg .msg-content {
+            background: var(--royal-blue);
+            color: #ffffff;
+            border-color: var(--royal-blue);
+        }
+
+        .msg-content strong {
+            color: var(--text-heading);
+        }
+
+        .user-msg .msg-content strong {
+            color: #ffffff;
+        }
+
+        .quick-prompts {
+            display: flex;
+            gap: 0.7rem;
+            padding: 1rem 1.8rem;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .quick-prompts button {
+            background: var(--badge-bg);
+            border: 1px solid var(--border-color);
+            color: var(--royal-blue);
+            padding: 0.45rem 0.95rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            flex-shrink: 0;
+        }
+
+        body.dark-mode .quick-prompts button {
+            color: var(--accent-blue);
+        }
+
+        .quick-prompts button:hover {
+            background: var(--royal-blue);
+            color: #ffffff;
+            border-color: var(--royal-blue);
+        }
+
+        .aibot-input-area {
+            display: flex;
+            gap: 1rem;
+            padding: 1.4rem 1.8rem;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .bot-input-field {
+            flex: 1;
+            padding: 0.85rem 1.2rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--input-bg);
+            color: var(--text-heading);
+            font-size: 0.92rem;
+            transition: var(--transition-smooth);
+        }
+
+        .bot-input-field:focus {
+            outline: none;
+            border-color: var(--royal-blue);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        /* --- FLOATING WHATSAPP BUTTON --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: var(--transition-smooth);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--topbar-bg);
+            color: #ffffff;
+            text-align: center;
+            padding: 3rem 1.5rem;
+            font-size: 0.92rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            transition: var(--transition-smooth);
+        }
+
+        footer .developer-info {
+            margin-top: 1rem;
+            font-size: 0.86rem;
+            opacity: 0.85;
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        footer .developer-info a {
+            color: var(--gold-accent);
+            text-decoration: underline;
+            transition: var(--transition-smooth);
+        }
+
+        footer .developer-info a:hover {
+            color: #ffffff;
+        }
+
+        /* --- RESPONSIVE MEDIA QUERIES & MOBILE MENU --- */
+        @media (max-width: 1080px) {
+            .hamburger-menu {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--header-bg);
+                backdrop-filter: blur(20px);
+                border-bottom: 2px solid var(--border-color);
+                flex-direction: column;
+                padding: 1.5rem 1.8rem;
+                gap: 1.2rem;
+                box-shadow: var(--shadow-lg);
+                display: none;
+                z-index: 999;
+            }
+
+            .nav-menu.mobile-open {
+                display: flex;
+                animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            }
+
+            @keyframes slideDown {
+                from { opacity: 0; transform: translateY(-12px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+
+            .nav-menu a {
+                width: 100%;
+                text-align: center;
+                padding: 0.6rem 0;
+            }
+
+            .mobile-only-cta {
+                display: block;
+            }
+
+            .desktop-cta-btn {
+                display: none;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .top-bar {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+                padding: 0.7rem 1rem;
+            }
+
+            .about-card, .admissions-wrapper { 
+                grid-template-columns: 1fr; 
+            }
+
+            .stats-bar { 
+                grid-template-columns: 1fr; 
+                gap: 1.2rem; 
+                margin-top: -2.5rem;
+            }
+
+            .stat-item { 
+                border-right: none; 
+                border-bottom: 1px solid var(--border-color); 
+                padding-bottom: 1rem; 
+            }
+
+            .stat-item:last-child {
+                border-bottom: none;
+            }
+
+            .testimonials-grid, .tracks-grid, .resource-grid { 
+                grid-template-columns: 1fr; 
+            }
+
+            .profile-sidebar { 
+                border-right: none; 
+                border-bottom: 3px solid var(--gold-accent); 
+                padding: 3rem 1.8rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group-full {
+                grid-column: span 1;
+            }
+
+            .admissions-info, .admissions-form-container {
+                padding: 2.2rem 1.8rem;
+            }
+
+            .subpage-stats {
+                gap: 1.8rem;
+            }
+
+            .aibot-chat-window {
+                height: 380px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP INFORMATIONAL BAR -->
+    <div class="top-bar">
+        <div><i class="fa-solid fa-location-dot"></i> Lahore, Pakistan | Home & Online Tuition Services</div>
+        <div>
+            <a href="https://wa.me/923349826140?text=Hello%20AR%20Study%20Hub,%20I%20have%20an%20inquiry." target="_blank">
+                <i class="fa-brands fa-whatsapp"></i> Direct Desk: +92 334 9826140
+            </a>
+        </div>
+    </div>
+
+    <!-- EXECUTIVE NAVIGATION HEADER -->
+    <header>
+        <nav class="navbar">
+            <div class="brand-logo" onclick="showMainPage('#home')">
+                <img src="ar study hub logo.jpg" alt="AR Study Hub Logo" class="brand-logo-img">
+                <div class="brand-text">
+                    <h1>AR STUDY HUB</h1>
+                    <span>Institutional Tutoring</span>
+                </div>
+            </div>
+
+            <!-- MAIN MENU NAVIGATION -->
+            <ul class="nav-menu" id="navMenu">
+                <li><a onclick="showMainPage('#home')" id="nav-home" class="active">Home</a></li>
+                <li><a onclick="showMainPage('#about')" id="nav-about">Overview</a></li>
+                <li><a onclick="showMainPage('#courses')" id="nav-courses">Curriculum</a></li>
+                <li><a onclick="showResourcesSubpage()" id="nav-resources">Resources</a></li>
+                <li><a onclick="showTestimonialsSubpage()" id="nav-testimonials">Testimonials</a></li>
+                <li><a onclick="showFacultySubpage()" id="nav-faculty">Faculty</a></li>
+                <li><a onclick="showAiBotSubpage()" id="nav-aibot"><i class="fa-solid fa-robot"></i> AI Desk</a></li>
+                <li class="mobile-only-cta">
+                    <a onclick="showMainPage('#admissions')" class="btn-formal" style="width: 100%; justify-content: center;">
+                        <i class="fa-solid fa-paper-plane"></i> Admissions Inquiry
+                    </a>
+                </li>
+            </ul>
+
+            <!-- CONTROLS & DESKTOP Admissions CTA BUTTON -->
+            <div class="nav-right-controls">
+                <a onclick="showMainPage('#admissions')" id="nav-admissions" class="btn-formal desktop-cta-btn">
+                    <i class="fa-solid fa-paper-plane"></i> Admissions
+                </a>
+                <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleDarkMode()" title="Toggle Dark/Light Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <div class="hamburger-menu" id="hamburgerBtn" onclick="toggleMobileMenu()">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN PAGE CONTENT WRAPPER -->
+    <div id="main-content">
+
+        <!-- HERO SECTION -->
+        <section id="home" class="hero">
+            <div class="hero-container">
+                <div class="hero-badge">
+                    <i class="fa-solid fa-shield-halved"></i> Premier Educational Directorate
+                </div>
+                <h2>Fostering Scholastic Excellence & Critical Thinking</h2>
+                <p>Specialized institutional preparation for O Level, A Level, Edexcel IGCSE, BBA, and Advanced Science Examinations.</p>
+                <p style="margin-top:-1.5rem; margin-bottom:2rem; font-size:0.9rem; font-weight:600; color:rgba(255,255,255,0.9);">
+                    <strong>CEO:</strong> Sir Abdur Rehman &nbsp;|&nbsp; <strong>Director:</strong> Ahmad
+                </p>
+                <div class="hero-ctas">
+                    <a onclick="showMainPage('#admissions')" class="btn-formal" style="font-size: 0.9rem !important; padding: 0.75rem 1.8rem;">Submit Application</a>
+                    <a href="https://wa.me/923349826140?text=Hello%20AR%20Study%20Hub,%20I%20would%20like%20to%20inquire%20about%20admissions." target="_blank" class="btn-light"><i class="fa-brands fa-whatsapp"></i> WhatsApp Portal</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- METRICS / STATS BAR -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-number">8+ Years</div>
+                <div class="stat-label">Educational Legacy</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Syllabus Coverage & Mastery</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">Lahore</div>
+                <div class="stat-label">Home & Global Online Presence</div>
+            </div>
+        </div>
+
+        <!-- EXECUTIVE OVERVIEW SECTION -->
+        <section id="about">
+            <div class="section-header">
+                <p>Institutional Leadership</p>
+                <h3>Directorate Statement & Pedagogical Pillars</h3>
+            </div>
+            <div class="about-card">
+                <div class="profile-sidebar">
+                    <div class="director-crest">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <h4>Sir Abdur Rehman</h4>
+                    <div class="director-title">CEO: Sir Abdur Rehman | Director: Ahmad</div>
+                    
+                    <div class="director-meta">
+                        <span><i class="fa-solid fa-award"></i> 8+ Years Combined Legacy</span>
+                        <span><i class="fa-solid fa-graduation-cap"></i> Board Level Pedagogy</span>
+                        <span><i class="fa-solid fa-chalkboard-user"></i> One-on-One & Cohort Tuition</span>
+                    </div>
+                </div>
+
+                <div class="profile-content">
+                    <span class="overview-badge">Academic Excellence Framework</span>
+                    <h4>Structured Instruction & Rigorous Board Examination Preparation</h4>
+                    <p>
+                        AR Study Hub operates under a systematic instructional framework designed to elevate candidate performance in competitive international board sittings. Led by CEO Sir Abdur Rehman and Director Ahmad, our platform bridges conceptual ambiguities through targeted analytical instruction, past-paper dissection, and tailored academic mentorship.
+                    </p>
+
+                    <div class="pillars-grid">
+                        <div class="pillar-box">
+                            <i class="fa-solid fa-brain"></i>
+                            <div>
+                                <h5>Conceptual Clarity</h5>
+                                <p>First-principles teaching to master core theoretical mechanics across all subjects.</p>
+                            </div>
+                        </div>
+                        <div class="pillar-box">
+                            <i class="fa-solid fa-file-signature"></i>
+                            <div>
+                                <h5>Marking Rubrics</h5>
+                                <p>Rigorous practice aligned explicitly with CAIE & Edexcel examiner mark schemes.</p>
+                            </div>
+                        </div>
+                        <div class="pillar-box">
+                            <i class="fa-solid fa-user-check"></i>
+                            <div>
+                                <h5>Direct Mentorship</h5>
+                                <p>Continuous progress track modeling tailored for both online and home candidates.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CURRICULUM DISCIPLINE SECTION -->
+        <section id="courses">
+            <div class="section-header">
+                <p>Academic Programs</p>
+                <h3>Faculty Curriculum Disciplines</h3>
+            </div>
+            <div class="tracks-grid">
+
+                <!-- Faculty 1 -->
+                <div class="track-card">
+                    <span class="track-badge">Faculty of Commerce & Business</span>
+                    <div class="track-header">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <div>
+                            <h4>Commerce & Management</h4>
+                            <span class="track-sub">Cambridge O/A Level & Undergraduate BBA</span>
+                        </div>
+                    </div>
+                    <ul class="curriculum-list">
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            <div>
+                                Financial & Managerial Accounting
+                                <span>Principles, Journal Ledgers, Final Accounts & Costing</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            <div>
+                                Economics & Policy Analysis
+                                <span>Microeconomic Theory & Macroeconomic Indicators</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            <div>
+                                Business Studies
+                                <span>Corporate Strategy, Marketing & Operations Management</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            <div>
+                                Principles of Commerce
+                                <span>Global Trade Mechanics & Financial Literacy</span>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="track-footer">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        Comprehensive Syllabus & Past Paper Drill
+                    </div>
+                </div>
+
+                <!-- Faculty 2 -->
+                <div class="track-card">
+                    <span class="track-badge">Faculty of Natural Sciences</span>
+                    <div class="track-header">
+                        <i class="fa-solid fa-flask-vial"></i>
+                        <div>
+                            <h4>Natural & Physical Sciences</h4>
+                            <span class="track-sub">Cambridge CAIE & Pearson Edexcel IGCSE</span>
+                        </div>
+                    </div>
+                    <ul class="curriculum-list">
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            <div>
+                                Physics (Theoretical & Practical)
+                                <span>Mechanics, Waves, Thermodynamics & Quantum Physics</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            <div>
+                                Chemistry (Organic & Physical)
+                                <span>Stoichiometry, Reaction Mechanisms & Energetics</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            <div>
+                                Biology & Life Sciences
+                                <span>Cellular Mechanics, Genetics & Human Physiology</span>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="track-footer">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        Includes Practical Variant & Alternative-to-Practical Prep
+                    </div>
+                </div>
+
+                <!-- Faculty 3 -->
+                <div class="track-card">
+                    <span class="track-badge">Faculty of Technology & Math</span>
+                    <div class="track-header">
+                        <i class="fa-solid fa-square-root-variable"></i>
+                        <div>
+                            <h4>Mathematics & Computing</h4>
+                            <span class="track-sub">Board Syllabi & Computer Science Tracks</span>
+                        </div>
+                    </div>
+                    <ul class="curriculum-list">
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            <div>
+                                Pure Mathematics
+                                <span>Calculus, Algebra, Geometry & Trigonometry</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            <div>
+                                Applied Mechanics & Statistics
+                                <span>Kinematics, Forces & Probability Distribution</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            <div>
+                                Computer Science & ICT
+                                <span>Logic Gates, Pseudocode & System Architecture</span>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="track-footer">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        Step-by-Step Problem Breakdown & Worksheets
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ADMISSIONS SECTION -->
+        <section id="admissions">
+            <div class="section-header">
+                <p>Enrollment Process</p>
+                <h3>Candidate Admissions Inquiry</h3>
+            </div>
+            <div class="admissions-wrapper">
+                <div class="admissions-info">
+                    <div>
+                        <h4>Admission Office</h4>
+                        <p style="font-size: 0.92rem; opacity: 0.9;">Please submit the registration form to schedule a formal trial session or request home/online instruction details.</p>
+                        
+                        <div class="contact-detail-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <div>
+                                <strong style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Official Inbox</strong>
+                                <p style="font-size: 0.95rem;">
+                                    <a href="mailto:arstudyhub6@gmail.com" style="color: inherit; text-decoration: underline;">arstudyhub6@gmail.com</a>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="contact-detail-item">
+                            <i class="fa-solid fa-phone"></i>
+                            <div>
+                                <strong style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Direct Desk</strong>
+                                <p style="font-size: 0.95rem;">
+                                    <a href="https://wa.me/923349826140" target="_blank" style="color: inherit; text-decoration: underline;">+92 334 9826140</a>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="contact-detail-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>
+                                <strong style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Primary Campus / Area</strong>
+                                <p style="font-size: 0.95rem;">Lahore, Pakistan</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="font-size: 0.82rem; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 1.2rem; margin-top: 2rem; opacity: 0.8;">
+                        Academic Directorate | CEO: Sir Abdur Rehman & Director: Ahmad
+                    </div>
+                </div>
+
+                <div class="admissions-form-container">
+                    <form id="formalAdmissionsForm" action="https://formspree.io/f/xbgrkayg" method="POST">
+                        <div class="form-grid">
+                            <div>
+                                <label style="font-size: 0.85rem; font-weight: 700;">Student Full Name</label>
+                                <input type="text" id="stdName" name="student_name" class="form-control" placeholder="Full Name" required>
+                            </div>
+                            <div>
+                                <label style="font-size: 0.85rem; font-weight: 700;">Contact Phone Number</label>
+                                <input type="tel" id="stdPhone" name="phone_number" class="form-control" placeholder="+92 XXX XXXXXXX" required>
+                            </div>
+                            <div class="form-group-full">
+                                <label style="font-size: 0.85rem; font-weight: 700;">Required Discipline / Subject</label>
+                                <select id="stdSubject" name="subject" class="form-control" required>
+                                    <option value="">-- Select Subject Discipline --</option>
+                                    <option value="Accounting">Accounting</option>
+                                    <option value="Business Studies">Business Studies</option>
+                                    <option value="Economics">Economics</option>
+                                    <option value="Physics">Physics</option>
+                                    <option value="Chemistry">Chemistry</option>
+                                    <option value="Biology">Biology</option>
+                                    <option value="Mathematics">Mathematics</option>
+                                    <option value="Computer Science / ICT">Computer Science / ICT</option>
+                                </select>
+                            </div>
+                            <div class="form-group-full">
+                                <label style="font-size: 0.85rem; font-weight: 700;">Instruction Format</label>
+                                <select id="stdFormat" name="tuition_format" class="form-control" required>
+                                    <option value="Online Tuition">Online Tuition Platform</option>
+                                    <option value="Home Tuition (Lahore)">Home Tuition (Lahore Region)</option>
+                                </select>
+                            </div>
+                            <div class="form-group-full">
+                                <label style="font-size: 0.85rem; font-weight: 700;">Additional Academic Requirements</label>
+                                <textarea id="stdNotes" name="additional_notes" class="form-control" rows="3" placeholder="Specify current examination board or academic standing..."></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-formal" style="width: 100%; margin-top: 1.8rem; justify-content: center; padding: 0.85rem;">
+                            <i class="fa-solid fa-paper-plane"></i> Submit Admissions Inquiry
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- DYNAMIC FACULTY / TEACHER APPLICATION SUBPAGE -->
+    <div id="faculty-subpage" class="subpage-container">
+        
+        <div class="back-btn-container">
+            <button class="back-btn" onclick="showMainPage('#home')">
+                <i class="fa-solid fa-arrow-left"></i> Return to Main Overview
+            </button>
+        </div>
+
+        <div class="subpage-banner">
+            <h2>Academic Faculty Recruitment</h2>
+            <p>Join our esteemed panel of educators. We invite qualified, high-performing instructors and subject experts to apply for home and online instructional positions.</p>
+            
+            <div class="subpage-stats">
+                <div class="s-stat">
+                    <div class="s-stat-val">Empower</div>
+                    <div class="s-stat-lbl">Future Leaders</div>
+                </div>
+                <div class="s-stat">
+                    <div class="s-stat-val">Flexible</div>
+                    <div class="s-stat-lbl">Home & Online</div>
+                </div>
+                <div class="s-stat">
+                    <div class="s-stat-val">Merit Based</div>
+                    <div class="s-stat-lbl">Competitive Compensation</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="admissions-wrapper">
+            <div class="admissions-info">
+                <div>
+                    <h4>Faculty Application Portal</h4>
+                    <p style="font-size: 0.92rem; opacity: 0.9;">Please submit your professional details and academic credentials. Our Academic Directorate reviews applications based on subject mastery, pedagogical clarity, and board experience.</p>
+
+                    <div class="contact-detail-item">
+                        <i class="fa-solid fa-user-check"></i>
+                        <div>
+                            <strong style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Candidate Criteria</strong>
+                            <p style="font-size: 0.88rem;">Strong subject background & experience in board exam preparation (CAIE, Edexcel, Matric/FSc, BBA).</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail-item">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        <div>
+                            <strong style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Teaching Formats</strong>
+                            <p style="font-size: 0.88rem;">One-on-One Home Tuition in Lahore & Global Interactive Online Classes.</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <div>
+                            <strong style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Direct Recruitment Contact</strong>
+                            <p style="font-size: 0.88rem;">
+                                <a href="mailto:arstudyhub6@gmail.com" style="color: inherit; text-decoration: underline;">arstudyhub6@gmail.com</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div style="font-size: 0.82rem; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 1.2rem; margin-top: 2rem; opacity: 0.8;">
+                    Faculty Directorate | AR Study Hub
+                </div>
+            </div>
+
+            <div class="admissions-form-container">
+                <form id="formalTeacherForm" onsubmit="submitTeacherForm(event)">
+                    <div class="form-grid">
+                        <div>
+                            <label style="font-size: 0.85rem; font-weight: 700;">Full Name *</label>
+                            <input type="text" id="tName" class="form-control" placeholder="e.g. Dr. / Prof. / Mr. / Ms. Full Name" required>
+                        </div>
+                        <div>
+                            <label style="font-size: 0.85rem; font-weight: 700;">Email Address *</label>
+                            <input type="email" id="tEmail" class="form-control" placeholder="name@example.com" required>
+                        </div>
+                        <div>
+                            <label style="font-size: 0.85rem; font-weight: 700;">Contact / WhatsApp Number *</label>
+                            <input type="tel" id="tPhone" class="form-control" placeholder="+92 XXX XXXXXXX" required>
+                        </div>
+                        <div>
+                            <label style="font-size: 0.85rem; font-weight: 700;">Classes / Grades Taught *</label>
+                            <input type="text" id="tClass" class="form-control" placeholder="e.g. O Level, A Level, IGCSE, BBA" required>
+                        </div>
+                        <div>
+                            <label style="font-size: 0.85rem; font-weight: 700;">Highest Academic Qualification *</label>
+                            <input type="text" id="tQualification" class="form-control" placeholder="e.g. M.Phil Physics, CA Finalist, BS CS" required>
+                        </div>
+                        <div>
+                            <label style="font-size: 0.85rem; font-weight: 700;">Subject Specialization *</label>
+                            <input type="text" id="tSubject" class="form-control" placeholder="e.g. Accounting, Chemistry, Pure Math" required>
+                        </div>
+                        <div class="form-group-full">
+                            <label style="font-size: 0.85rem; font-weight: 700;">Total Teaching Experience *</label>
+                            <select id="tExperience" class="form-control" required>
+                                <option value="">-- Select Total Experience --</option>
+                                <option value="1-2 Years">1 - 2 Years</option>
+                                <option value="3-5 Years">3 - 5 Years</option>
+                                <option value="5-8 Years">5 - 8 Years</option>
+                                <option value="8+ Years">8+ Years</option>
+                            </select>
+                        </div>
+                        <div class="form-group-full">
+                            <label style="font-size: 0.85rem; font-weight: 700;">Institutional Experience *</label>
+                            <textarea id="tInstitutions" class="form-control" rows="3" placeholder="List schools, colleges, or universities where you have taught (e.g. LGS, Crescent, Roots, City School, etc.)" required></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-formal" style="width: 100%; margin-top: 1.8rem; justify-content: center; padding: 0.85rem;">
+                        <i class="fa-solid fa-paper-plane"></i> Submit Teacher Application
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- DYNAMIC ACADEMIC RESOURCE LIBRARY SUBPAGE -->
+    <div id="resources-subpage" class="subpage-container">
+        
+        <div class="back-btn-container">
+            <button class="back-btn" onclick="showMainPage('#home')">
+                <i class="fa-solid fa-arrow-left"></i> Return to Main Overview
+            </button>
+        </div>
+
+        <div class="subpage-banner">
+            <h2>Scholastic Repository & Resource Library</h2>
+            <p>Direct institutional access to curated academic archives, topical past-paper solution ledgers, and candidate study compendiums verified by the Directorate.</p>
+            
+            <div class="subpage-stats">
+                <div class="s-stat">
+                    <div class="s-stat-val">100+</div>
+                    <div class="s-stat-lbl">Digital Archives</div>
+                </div>
+                <div class="s-stat">
+                    <div class="s-stat-val">2026 Ready</div>
+                    <div class="s-stat-lbl">Updated Syllabi</div>
+                </div>
+                <div class="s-stat">
+                    <div class="s-stat-val">Direct</div>
+                    <div class="s-stat-lbl">WhatsApp Distribution</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CATEGORY 1: COMMERCE & MANAGEMENT -->
+        <h3 class="resource-category-title"><i class="fa-solid fa-calculator"></i> Faculty of Commerce & Management Archives</h3>
+        <div class="resource-grid">
+
+            <div class="formal-resource-card">
+                <div>
+                    <div class="resource-card-top">
+                        <div class="resource-icon-wrapper">
+                            <i class="fa-solid fa-file-pdf"></i>
+                        </div>
+                        <span class="resource-type-tag">PDF Ledger Archive</span>
+                    </div>
+                    <h4>Financial & Managerial Accounting Ledgers</h4>
+                    <p>Comprehensive ledger practice sets, balance sheet adjustment notes, costing summaries, and multi-year solved paper walkthroughs.</p>
+                </div>
+                <div>
+                    <div class="resource-meta-details">
+                        <span><i class="fa-solid fa-layer-group"></i> Syllabi: Cambridge O/A Level & BBA</span>
+                        <span><i class="fa-solid fa-shield-check"></i> Verification: Academic Directorate</span>
+                        <span><i class="fa-solid fa-lock"></i> Access: Restricted Digital Request</span>
+                    </div>
+                    <a href="https://wa.me/923349826140?text=Hello%20AR%20Study%20Hub,%20I%20would%20like%20to%20request%20access%20to%20the%20Accounting%20PDF%20Ledgers%20%26%20Solution%20Notes." target="_blank" class="btn-formal" style="width: 100%; justify-content: center;">
+                        <i class="fa-brands fa-whatsapp"></i> Access PDF via WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="formal-resource-card">
+                <div>
+                    <div class="resource-card-top">
+                        <div class="resource-icon-wrapper">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <span class="resource-type-tag">Topical Archive</span>
+                    </div>
+                    <h4>Economics Macro & Micro Case Studies</h4>
+                    <p>Analytical essay frameworks, macroeconomic policy evaluation diagrams, and microeconomic market failure solution briefs.</p>
+                </div>
+                <div>
+                    <div class="resource-meta-details">
+                        <span><i class="fa-solid fa-layer-group"></i> Syllabi: CAIE & Pearson Edexcel</span>
+                        <span><i class="fa-solid fa-shield-check"></i> Verification: Academic Directorate</span>
+                        <span><i class="fa-solid fa-lock"></i> Access: Restricted Digital Request</span>
+                    </div>
+                    <a href="https://wa.me/923349826140?text=Hello%20AR%20Study%20Hub,%20I%20would%20like%20to%20request%20access%20to%20the%20Economics%20Case%20Studies%20%26%20Model%20Essays." target="_blank" class="btn-formal" style="width: 100%; justify-content: center;">
+                        <i class="fa-brands fa-whatsapp"></i> Access Library via WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="formal-resource-card">
+                <div>
+                    <div class="resource-card-top">
+                        <div class="resource-icon-wrapper">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <span class="resource-type-tag">Revision Toolkit</span>
+                    </div>
+                    <h4>Business Strategy & Operations Manuals</h4>
+                    <p>Corporate strategy frameworks, marketing matrix breakdowns, and financial ratio analysis revision guides for board candidates.</p>
+                </div>
+                <div>
+                    <div class="resource-meta-details">
+                        <span><i class="fa-solid fa-layer-group"></i> Syllabi: Cambridge IGCSE & A Level</span>
+                        <span><i class="fa-solid fa-shield-check"></i> Verification: Academic Directorate</span>
+                        <span><i class="fa-solid fa-lock"></i> Access: Restricted Digital Request</span>
+                    </div>
+                    <a href="https://wa.me/923349826140?text=Hello%20AR%20Study%20Hub,%20I%20would%20like%20to%20request%20access%20to%20the%20Business%20Studies%20Revision%20Manuals." target="_blank" class="btn-formal" style="width: 100%; justify-content: center;">
+                        <i class="fa-brands fa-whatsapp"></i> Access Manuals via WhatsApp
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CATEGORY 2: NATURAL & PHYSICAL SCIENCES -->
+        <h3 class="resource-category-title"><i class="fa-solid fa-flask-vial"></i> Faculty of Natural & Physical Sciences Archives</h3>
+        <div class="resource-grid">
+
+            <div class="formal-resource-card">
+                <div>
+                    <div class="resource-card-top">
+                        <div class="resource-icon-wrapper">
+                            <i class="fa-solid fa-atom"></i>
+                        </div>
+                        <span class="resource-type-tag">Formula & Notes Archive</span>
+                    </div>
+                    <h4>Physics Theoretical & Practical Guides</h4>
+                    <p>Mechanics equation breakdowns, quantum physics notes, circuit theory derivations, and Practical/ATP examination rubrics.</p>
+                </div>
+                <div>
+                    <div class="resource-meta-details">
+                        <span><i class="fa-solid fa-layer-group"></i> Syllabi: Cambridge O/A Level & Edexcel</span>
+                        <span><i class="fa-solid fa-shield-check"></i> Verification: Academic Directorate</span>
+                        <span><i class="fa-solid fa-lock"></i> Access: Restricted Digital Request</span>
+                    </div>
+                    <a href="https://wa.me/923349826140?text=Hello%20AR%20Study%20Hub,%20I%20would%20like%20to%20request%20access%20to%20the%20Physics%20Guides%20%26%20Practical%20Rubrics." target="_blank" class="btn-formal" style="width: 100%; justify-content: center;">
+                        <i class="fa-brands fa-whatsapp"></i> Access Guides via WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="formal-resource-card">
+                <div>
+                    <div class="resource-card-top">
+                        <div class="resource-icon-wrapper">
+                            <i class="fa-solid fa-vial-circle-check"></i>
+                        </div>
+                        <span class="resource-type-tag">Mechanism Worksheets</span>
+                    </div>
+                    <h4>Chemistry Organic & Physical Compendiums</h4>
+                    <p>Stoichiometry calculations, organic synthesis roadmaps, reaction mechanism guides, and energetics problem sets.</p>
+                </div>
+                <div>
+                    <div class="resource-meta-details">
+                        <span><i class="fa-solid fa-layer-group"></i> Syllabi: CAIE & Pearson Edexcel</span>
+                        <span><i class="fa-solid fa-shield-check"></i> Verification: Academic Directorate</span>
+                        <span><i class="fa-solid fa-lock"></i> Access: Restricted Digital Request</span>
+                    </div>
+                    <a href="https://wa.me/923349826140?text=Hello%20AR%20Study%20Hub,%20I%20would%20like%20to%20request%20access%20to%20the%20Chemistry%20Organic%20Mechanisms%20%26%20Notes." target="_blank" class="btn-formal" style="width: 100%; justify-content: center;">
+                        <i class="fa-brands fa-whatsapp"></i> Access Notes via WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="formal-resource-card">
+                <div>
+                    <div class="resource-card-top">
+                        <div class="resource-icon-wrapper">
+                            <i class="fa-solid fa-dna"></i>
+                        </div>
+                        <span class="resource-type-tag">Diagram & Notes Set</span>
+                    </div>
+                    <h4>Biology Genetics & Physiology Handouts</h4>
+                    <p>Cellular mechanics diagrams, human physiology answer templates, and genetics key term revision cards for top grades.</p>
+                </div>
+                <div>
+                    <div class="resource-meta-details">
+                        <span><i class="fa-solid fa-layer-group"></i> Syllabi: Cambridge IGCSE & A Level</span>
+                        <span><i class="fa-solid fa-shield-check"></i> Verification: Academic Directorate</span>
+                        <span><i class="fa-solid fa-lock"></i> Access: Restricted Digital Request</span>
+                    </div>
+                    <a href="https://wa.me/923349826140?text=Hello%20AR%20Study%20Hub,%20I%20would%20like%20to%20request%20access%20to%20the%20Biology%20Physiology%20%26%20Genetics%20Handouts." target="_blank" class="btn-formal" style="width: 100%; justify-content: center;">
+                        <i class="fa-brands fa-whatsapp"></i> Access Handouts via WhatsApp
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CATEGORY 3: MATHEMATICS & COMPUTING -->
+        <h3 class="resource-category-title"><i class="fa-solid fa-square-root-variable"></i> Faculty of Mathematics & Computing Archives</h3>
+        <div class="resource-grid">
+
+            <div class="formal-resource-card">
+                <div>
+                    <div class="resource-card-top">
+                        <div class="resource-icon-wrapper">
+                            <i class="fa-solid fa-calculator"></i>
+                        </div>
+                        <span class="resource-type-tag">Worked Solutions</span>
+                    </div>
+                    <h4>Pure Mathematics & Calculus Solved Drills</h4>
+                    <p>Step-by-step calculus integration proofs, trigonometry identities, and coordinate geometry step breakdowns.</p>
+                </div>
+                <div>
+                    <div class="resource-meta-details">
+                        <span><i class="fa-solid fa-layer-group"></i> Syllabi: O Level, A Level & IGCSE</span>
+                        <span><i class="fa-solid fa-shield-check"></i> Verification: Academic Directorate</span>
+                        <span><i class="fa-solid fa-lock"></i> Access: Restricted Digital Request</span>
+                    </div>
+                    <a href="https://wa.me/923349826140?text=Hello%20AR%20Study%20Hub,%20I%20would%20like%20to%20request%20access%20to%20the%20Pure%20Mathematics%20Worked%20Solutions." target="_blank" class="btn-formal" style="width: 100%; justify-content: center;">
+                        <i class="fa-brands fa-whatsapp"></i> Access Solutions via WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="formal-resource-card">
+                <div>
+                    <div class="resource-card-top">
+                        <div class="resource-icon-wrapper">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <span class="resource-type-tag">Syntax & Logic Guide</span>
+                    </div>
+                    <h4>Computer Science Pseudocode & Logic Sheets</h4>
+                    <p>Pseudocode algorithm syntax sheets, logic gate truth tables, system architecture diagrams, and trace table practice sets.</p>
+                </div>
+                <div>
+                    <div class="resource-meta-details">
+                        <span><i class="fa-solid fa-layer-group"></i> Syllabi: Cambridge CAIE & Edexcel</span>
+                        <span><i class="fa-solid fa-shield-check"></i> Verification: Academic Directorate</span>
+                        <span><i class="fa-solid fa-lock"></i> Access: Restricted Digital Request</span>
+                    </div>
+                    <a href="https://wa.me/923349826140?text=Hello%20AR%20Study%20Hub,%20I%20would%20like%20to%20request%20access%20to%20the%20Computer%20Science%20Pseudocode%20%26%20Logic%20Sheets." target="_blank" class="btn-formal" style="width: 100%; justify-content: center;">
+                        <i class="fa-brands fa-whatsapp"></i> Access Sheets via WhatsApp
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- DYNAMIC FORMAL TESTIMONIALS SUBPAGE CONTAINER -->
+    <div id="testimonials-subpage" class="subpage-container">
+        
+        <div class="back-btn-container">
+            <button class="back-btn" onclick="showMainPage('#home')">
+                <i class="fa-solid fa-arrow-left"></i> Return to Main Overview
+            </button>
+        </div>
+
+        <div class="subpage-banner">
+            <h2>Scholastic Endorsements & Achievements</h2>
+            <p>Verifiable academic outcomes and candidate feedback reflecting the instructional standard under CEO Sir Abdur Rehman & Director Ahmad.</p>
+            
+            <div class="subpage-stats">
+                <div class="s-stat">
+                    <div class="s-stat-val">98%</div>
+                    <div class="s-stat-lbl">A*/A Success Rate</div>
+                </div>
+                <div class="s-stat">
+                    <div class="s-stat-val">500+</div>
+                    <div class="s-stat-lbl">Board Candidates</div>
+                </div>
+                <div class="s-stat">
+                    <div class="s-stat-val">8+ Yrs</div>
+                    <div class="s-stat-lbl">Instructional Excellence</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonials-grid">
+
+            <!-- Card 1 -->
+            <div class="testimonial-card">
+                <div>
+                    <div class="card-top-meta">
+                        <span class="verified-badge"><i class="fa-solid fa-circle-check"></i> Verified Candidate</span>
+                        <div class="rating-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                    <p class="testimonial-body">
+                        "The structured approach to Cambridge Accounting simplified complex financial statement adjustments and ledger balancing. The intensive topical paper drilling enabled me to secure an A* grade with total confidence."
+                    </p>
+                </div>
+                <div class="author-footer">
+                    <div class="author-avatar">AH</div>
+                    <div class="author-info">
+                        <h5>Ali Hassan</h5>
+                        <div class="sub-discipline">Cambridge O Level Accounting</div>
+                        <div class="academic-result">Board Grade: A* | Session 2025</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="testimonial-card">
+                <div>
+                    <div class="card-top-meta">
+                        <span class="verified-badge"><i class="fa-solid fa-circle-check"></i> Verified Candidate</span>
+                        <div class="rating-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                    <p class="testimonial-body">"Securing a dedicated home tutor in Lahore for Advanced Level Physics was paramount. The instructional clarity regarding mechanics and quantum physics bridged my conceptual gaps efficiently."</p>
+                </div>
+                <div class="author-footer">
+                    <div class="author-avatar">MA</div>
+                    <div class="author-info">
+                        <h5>Muhammad Ahmed</h5>
+                        <div class="sub-discipline">Cambridge A Level Physics</div>
+                        <div class="academic-result">Board Grade: A | Session 2025</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="testimonial-card">
+                <div>
+                    <div class="card-top-meta">
+                        <span class="verified-badge"><i class="fa-solid fa-circle-check"></i> Verified Candidate</span>
+                        <div class="rating-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                    <p class="testimonial-body">"The exam methodology and structured evaluation rubrics completely shifted my preparation for Edexcel Economics. Their rigorous revision sessions provided total command over macro policy analysis."</p>
+                </div>
+                <div class="author-footer">
+                    <div class="author-avatar">FK</div>
+                    <div class="author-info">
+                        <h5>Fatima Khan</h5>
+                        <div class="sub-discipline">Edexcel IGCSE Economics</div>
+                        <div class="academic-result">Board Grade: Grade 9 (A*) | Session 2025</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="testimonial-card">
+                <div>
+                    <div class="card-top-meta">
+                        <span class="verified-badge"><i class="fa-solid fa-circle-check"></i> Verified Undergrad</span>
+                        <div class="rating-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                    <p class="testimonial-body">"Exceptional online academic support for undergraduate coursework. The instructional pacing for Financial Management and Managerial Accounting was concise, highly organized, and practical."</p>
+                </div>
+                <div class="author-footer">
+                    <div class="author-avatar">SR</div>
+                    <div class="author-info">
+                        <h5>Shahzaib Raza</h5>
+                        <div class="sub-discipline">BBA Undergraduate Coursework</div>
+                        <div class="academic-result">GPA Distinction | 2025</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="testimonial-card">
+                <div>
+                    <div class="card-top-meta">
+                        <span class="verified-badge"><i class="fa-solid fa-circle-check"></i> Verified Candidate</span>
+                        <div class="rating-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                    <p class="testimonial-body">"The individual attention in Chemistry practicals and organic mechanisms made a huge difference. I learned how to structure my answers according to examiner mark schemes."</p>
+                </div>
+                <div class="author-footer">
+                    <div class="author-avatar">ZA</div>
+                    <div class="author-info">
+                        <h5>Zainab Abbas</h5>
+                        <div class="sub-discipline">Cambridge O Level Chemistry</div>
+                        <div class="academic-result">Board Grade: A* | Session 2025</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="testimonial-card">
+                <div>
+                    <div class="card-top-meta">
+                        <span class="verified-badge"><i class="fa-solid fa-circle-check"></i> Verified Candidate</span>
+                        <div class="rating-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                    <p class="testimonial-body">"Mathematics required consistency and step-by-step problem breakdown. AR Study Hub's custom worksheets and past paper practice helped me score top marks in Pure Mathematics."</p>
+                </div>
+                <div class="author-footer">
+                    <div class="author-avatar">UM</div>
+                    <div class="author-info">
+                        <h5>Usman Malik</h5>
+                        <div class="sub-discipline">Cambridge A Level Mathematics</div>
+                        <div class="academic-result">Board Grade: A* | Session 2025</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- DYNAMIC AI ASSISTANT SUBPAGE CONTAINER -->
+    <div id="aibot-subpage" class="subpage-container">
+        
+        <div class="back-btn-container">
+            <button class="back-btn" onclick="showMainPage('#home')">
+                <i class="fa-solid fa-arrow-left"></i> Return to Main Overview
+            </button>
+        </div>
+
+        <div class="subpage-banner">
+            <h2>AR Academic Knowledge Assistant</h2>
+            <p>Interactive 24/7 AI Desk for immediate inquiries regarding subjects, faculty recruitment, admissions, schedules, and tuition modes.</p>
+            
+            <div class="subpage-stats">
+                <div class="s-stat">
+                    <div class="s-stat-val">24/7</div>
+                    <div class="s-stat-lbl">Instant Support</div>
+                </div>
+                <div class="s-stat">
+                    <div class="s-stat-val">100%</div>
+                    <div class="s-stat-lbl">Verified Knowledge</div>
+                </div>
+                <div class="s-stat">
+                    <div class="s-stat-val">Directorate</div>
+                    <div class="s-stat-lbl">Official Intelligence</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI CHATBOT INTERFACE -->
+        <div class="aibot-wrapper">
+            <div class="aibot-header">
+                <div class="bot-info-badge">
+                    <div class="bot-avatar"><i class="fa-solid fa-robot"></i></div>
+                    <div>
+                        <h4>AR Knowledge Assistant</h4>
+                        <span><i class="fa-solid fa-circle" style="color: #10b981; font-size: 0.55rem;"></i> Active & Ready</span>
+                    </div>
+                </div>
+                <button class="clear-chat-btn" onclick="clearBotChat()"><i class="fa-solid fa-arrow-rotate-right"></i> Reset</button>
+            </div>
+
+            <div class="aibot-chat-window" id="chatWindow">
+                <!-- Welcome Bot Message -->
+                <div class="chat-msg bot-msg">
+                    <div class="msg-icon"><i class="fa-solid fa-robot"></i></div>
+                    <div class="msg-content">
+                        Welcome to the official <strong>AR Study Hub Intelligence Desk</strong>. I am fully equipped with information regarding our faculty, subjects, directors (CEO Sir Abdur Rehman and Director Ahmad), teacher applications, home/online class formats, and admissions process. How may I assist you today?
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUICK CHIPS -->
+            <div class="quick-prompts">
+                <button onclick="sendQuickPrompt('What subjects are offered?')">What subjects are offered?</button>
+                <button onclick="sendQuickPrompt('How do teachers apply to join?')">Teacher Application Process</button>
+                <button onclick="sendQuickPrompt('Who are the academic directors?')">Who are the directors?</button>
+                <button onclick="sendQuickPrompt('How do I apply for admissions?')">Admissions Process</button>
+                <button onclick="sendQuickPrompt('Do you offer home tuition in Lahore?')">Home Tuition in Lahore</button>
+                <button onclick="sendQuickPrompt('Contact details')">Contact Information</button>
+            </div>
+
+            <!-- INPUT FORM -->
+            <form class="aibot-input-area" onsubmit="handleBotSubmit(event)">
+                <input type="text" id="botInput" class="bot-input-field" placeholder="Ask any question about AR Study Hub..." required autocomplete="off">
+                <button type="submit" class="btn-formal"><i class="fa-solid fa-paper-plane"></i> Send</button>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/923349826140?text=Hello%20AR%20Study%20Hub,%20I%20have%20an%20inquiry." class="whatsapp-float" target="_blank" title="Contact Admissions via WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 AR Study Hub. All Rights Reserved. | CEO: Sir Abdur Rehman & Director: Ahmad</p>
+        <div class="developer-info">
+            <span>Made by Ahmad</span> | 
+            <span>Contact: <a href="tel:03244717364" style="color: var(--white); text-decoration: none;">03244717364</a></span> | 
+            <span>Gmail: <a href="mailto:ahmadkamran0978@gmail.com">ahmadkamran0978@gmail.com</a></span>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+        // --- DARK MODE TOGGLE ---
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('ar_hub_theme', isDark ? 'dark' : 'light');
+            updateThemeIcon(isDark);
+        }
+
+        function updateThemeIcon(isDark) {
+            const btnIcon = document.querySelector('#themeToggleBtn i');
+            if (btnIcon) {
+                if (isDark) {
+                    btnIcon.classList.remove('fa-moon');
+                    btnIcon.classList.add('fa-sun');
+                } else {
+                    btnIcon.classList.remove('fa-sun');
+                    btnIcon.classList.add('fa-moon');
+                }
+            }
+        }
+
+        // Initialize saved theme on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('ar_hub_theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                updateThemeIcon(true);
+            }
+        });
+
+        // --- MOBILE MENU TOGGLE ---
+        function toggleMobileMenu() {
+            const navMenu = document.getElementById('navMenu');
+            const hamburgerIcon = document.querySelector('#hamburgerBtn i');
+            
+            navMenu.classList.toggle('mobile-open');
+            
+            if (navMenu.classList.contains('mobile-open')) {
+                hamburgerIcon.classList.remove('fa-bars');
+                hamburgerIcon.classList.add('fa-xmark');
+            } else {
+                hamburgerIcon.classList.remove('fa-xmark');
+                hamburgerIcon.classList.add('fa-bars');
+            }
+        }
+
+        function closeMobileMenu() {
+            const navMenu = document.getElementById('navMenu');
+            const hamburgerIcon = document.querySelector('#hamburgerBtn i');
+            if (navMenu && navMenu.classList.contains('mobile-open')) {
+                navMenu.classList.remove('mobile-open');
+                if (hamburgerIcon) {
+                    hamburgerIcon.classList.remove('fa-xmark');
+                    hamburgerIcon.classList.add('fa-bars');
+                }
+            }
+        }
+
+        // --- VIEW SWITCHING FUNCTIONS ---
+        function showFacultySubpage() {
+            closeMobileMenu();
+            document.getElementById('main-content').style.display = 'none';
+            document.getElementById('testimonials-subpage').style.display = 'none';
+            document.getElementById('resources-subpage').style.display = 'none';
+            document.getElementById('aibot-subpage').style.display = 'none';
+            document.getElementById('faculty-subpage').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            resetNavActive();
+            const navFac = document.getElementById('nav-faculty');
+            if (navFac) navFac.classList.add('active');
+        }
+
+        function showResourcesSubpage() {
+            closeMobileMenu();
+            document.getElementById('main-content').style.display = 'none';
+            document.getElementById('testimonials-subpage').style.display = 'none';
+            document.getElementById('aibot-subpage').style.display = 'none';
+            document.getElementById('faculty-subpage').style.display = 'none';
+            document.getElementById('resources-subpage').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            resetNavActive();
+            document.getElementById('nav-resources').classList.add('active');
+        }
+
+        function showTestimonialsSubpage() {
+            closeMobileMenu();
+            document.getElementById('main-content').style.display = 'none';
+            document.getElementById('resources-subpage').style.display = 'none';
+            document.getElementById('aibot-subpage').style.display = 'none';
+            document.getElementById('faculty-subpage').style.display = 'none';
+            document.getElementById('testimonials-subpage').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            resetNavActive();
+            document.getElementById('nav-testimonials').classList.add('active');
+        }
+
+        function showAiBotSubpage() {
+            closeMobileMenu();
+            document.getElementById('main-content').style.display = 'none';
+            document.getElementById('resources-subpage').style.display = 'none';
+            document.getElementById('testimonials-subpage').style.display = 'none';
+            document.getElementById('faculty-subpage').style.display = 'none';
+            document.getElementById('aibot-subpage').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            resetNavActive();
+            document.getElementById('nav-aibot').classList.add('active');
+        }
+
+        function showMainPage(targetSectionId) {
+            closeMobileMenu();
+            document.getElementById('testimonials-subpage').style.display = 'none';
+            document.getElementById('resources-subpage').style.display = 'none';
+            document.getElementById('aibot-subpage').style.display = 'none';
+            document.getElementById('faculty-subpage').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+
+            resetNavActive();
+
+            if (targetSectionId) {
+                const navKey = targetSectionId.replace('#', 'nav-');
+                const activeNav = document.getElementById(navKey);
+                if (activeNav) activeNav.classList.add('active');
+
+                const element = document.querySelector(targetSectionId);
+                if (element) {
+                    element.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        }
+
+        function resetNavActive() {
+            const navLinks = document.querySelectorAll('.nav-menu a, .nav-right-controls a');
+            navLinks.forEach(link => link.classList.remove('active'));
+        }
+
+        // --- EMAIL TEACHER APPLICATION SUBMISSION ---
+        function submitTeacherForm(e) {
+            e.preventDefault();
+            const name = document.getElementById('tName').value;
+            const email = document.getElementById('tEmail').value;
+            const phone = document.getElementById('tPhone').value;
+            const tClass = document.getElementById('tClass').value;
+            const qualification = document.getElementById('tQualification').value;
+            const subject = document.getElementById('tSubject').value;
+            const experience = document.getElementById('tExperience').value;
+            const institutions = document.getElementById('tInstitutions').value;
+
+            const emailSubject = encodeURIComponent(`Faculty Application - ${name} (${subject})`);
+            const emailBody = encodeURIComponent(
+                `AR STUDY HUB - TEACHER APPLICATION\n\n` +
+                `Full Name: ${name}\n` +
+                `Email Address: ${email}\n` +
+                `Contact Number: ${phone}\n` +
+                `Classes/Grades Taught: ${tClass}\n` +
+                `Highest Qualification: ${qualification}\n` +
+                `Subject Specialization: ${subject}\n` +
+                `Total Teaching Experience: ${experience}\n` +
+                `Institutional Experience:\n${institutions}`
+            );
+
+            window.location.href = `mailto:arstudyhub6@gmail.com?subject=${emailSubject}&body=${emailBody}`;
+            
+            alert('Your teacher application has been generated and prepared for submission!');
+            document.getElementById('formalTeacherForm').reset();
+        }
+
+        // --- AI CHATBOT LOGIC ENGINE ---
+        function handleBotSubmit(e) {
+            e.preventDefault();
+            const inputField = document.getElementById('botInput');
+            const text = inputField.value.trim();
+            if (!text) return;
+
+            appendUserMessage(text);
+            inputField.value = '';
+
+            setTimeout(() => {
+                const response = getAiResponse(text);
+                appendBotMessage(response);
+            }, 350);
+        }
+
+        function sendQuickPrompt(promptText) {
+            appendUserMessage(promptText);
+            setTimeout(() => {
+                const response = getAiResponse(promptText);
+                appendBotMessage(response);
+            }, 300);
+        }
+
+        function appendUserMessage(msgText) {
+            const chatWindow = document.getElementById('chatWindow');
+            const userMsgDiv = document.createElement('div');
+            userMsgDiv.className = 'chat-msg user-msg';
+            userMsgDiv.innerHTML = `
+                <div class="msg-icon"><i class="fa-solid fa-user"></i></div>
+                <div class="msg-content">${escapeHtml(msgText)}</div>
+            `;
+            chatWindow.appendChild(userMsgDiv);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+
+        function appendBotMessage(botText) {
+            const chatWindow = document.getElementById('chatWindow');
+            const botMsgDiv = document.createElement('div');
+            botMsgDiv.className = 'chat-msg bot-msg';
+            botMsgDiv.innerHTML = `
+                <div class="msg-icon"><i class="fa-solid fa-robot"></i></div>
+                <div class="msg-content">${botText}</div>
+            `;
+            chatWindow.appendChild(botMsgDiv);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+
+        function clearBotChat() {
+            const chatWindow = document.getElementById('chatWindow');
+            chatWindow.innerHTML = `
+                <div class="chat-msg bot-msg">
+                    <div class="msg-icon"><i class="fa-solid fa-robot"></i></div>
+                    <div class="msg-content">
+                        Chat cleared. Welcome back to the official <strong>AR Study Hub Intelligence Desk</strong>. How may I assist you today?
+                    </div>
+                </div>
+            `;
+        }
+
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, function(m) { return map[m]; });
+        }
+
+        function getAiResponse(input) {
+            const query = input.toLowerCase();
+            if (query.includes('subject') || query.includes('course') || query.includes('offer')) {
+                return "AR Study Hub offers comprehensive coaching for Cambridge O & A Levels, Pearson Edexcel IGCSE, BBA, and Sciences (Physics, Chemistry, Biology, Mathematics, Computer Science, Economics, Accounting, and Business Studies).";
+            } else if (query.includes('teacher') || query.includes('join') || query.includes('faculty') || query.includes('apply')) {
+                return "Educators and subject experts can apply through our Faculty Recruitment portal on the navigation menu or contact us directly via email at arstudyhub6@gmail.com.";
+            } else if (query.includes('director') || query.includes('ceo') || query.includes('owner') || query.includes('who')) {
+                return "AR Study Hub is led by CEO Sir Abdur Rehman and Director Ahmad, bringing over 8+ years of academic and institutional excellence.";
+            } else if (query.includes('admission') || query.includes('register') || query.includes('enroll')) {
+                return "You can submit an admissions inquiry using the online form in our Admissions section or reach out directly on WhatsApp at +92 334 9826140.";
+            } else if (query.includes('home') || query.includes('lahore') || query.includes('tuition')) {
+                return "Yes! We provide expert one-on-one Home Tuition across Lahore as well as interactive global Online Tuition platforms.";
+            } else if (query.includes('contact') || query.includes('email') || query.includes('phone') || query.includes('whatsapp')) {
+                return "You can reach us at our official inbox <strong>arstudyhub6@gmail.com</strong> or via WhatsApp at <strong>+92 334 9826140</strong>.";
+            } else {
+                return "Thank you for your inquiry regarding AR Study Hub. For personalized assistance or custom scheduling, please contact our Directorate directly at arstudyhub6@gmail.com or via WhatsApp at +92 334 9826140.";
+            }
+        }
+    </script>
+</body>
+</html>
